@@ -1,0 +1,17 @@
+name: Supabase Keepalive
+
+on:
+  schedule:
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase
+        run: |
+          curl -s -o /dev/null \
+            "https://ghshjfdagonnkrgjkqvw.supabase.co/rest/v1/gatherings?select=date&limit=1" \
+            -H "apikey: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imdoc2hqZmRhZ29ubmtyZ2prcXZ3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY0MDU4NjksImV4cCI6MjA5MTk4MTg2OX0.e6naKAPi1b-kkapmUqGzOLpGl2cHkTqip8QltG_NyYA"
+          echo "Ping sent!"
